@@ -84,6 +84,104 @@ GLX Remote Quick meldet neue Versionen selbst und öffnet dann die Downloadseite
 
 ---
 
+<!-- glx-inhalt:start -->
+## 🔍 Was steckt drin
+
+### 🔗 Wer steuert, wer empfängt
+
+Gesteuert wird immer von **GLX Remote Windows** aus. Alle anderen Programme der Gruppe sind Empfänger: Sie zeigen eine GLX-ID und ein Passwort, fragen vor jeder Verbindung nach und lassen sich dann sehen und bedienen.
+
+```mermaid
+flowchart LR
+    W["🖥️ GLX Remote Windows<br/>(Helfer)"]
+    W -- steuert --> W2["🖥️ GLX Remote Windows<br/>auf einem anderen PC"]
+    W -- steuert --> C["💻 GLX Remote Client<br/>(installiert)"]
+    W -- steuert --> Q["⚡ GLX Remote Quick<br/>(ohne Installation)"]
+    W -- steuert --> A["📱 GLX Remote Android<br/>(Handy, Tablet)"]
+    W -- steuert --> T["📺 GLX Remote TV<br/>(Android TV, Google TV, Fire TV)"]
+    G(["🌐 GLX-Server<br/>GLX Remote Vermittlung"]) -. reicht übers Internet durch .- W
+```
+
+| Programm | Gerät | Rolle |
+|---|---|---|
+| **GLX Remote Windows** | Windows 10 und 11 | **Steuert** andere Geräte und kann selbst Hilfe bekommen |
+| **GLX Remote Client** | Windows | **Empfängt**, einmal installiert, wartet im Infobereich |
+| **GLX Remote Quick** | Windows, eine einzelne EXE | **Empfängt**, ohne Installation, neues Passwort für jede Sitzung |
+| **GLX Remote Android** | Android-Handy und Tablet ab Android 6 | **Empfängt**, Bild und Chat, Steuerung per Bedienungshilfe |
+| **GLX Remote Android TV** (App „GLX Remote TV“) | Android TV, Google TV, Fire TV ab Android 6 | **Empfängt**, mit Fernbedienung im Sitzungsfenster des Helfers |
+| GLX-Server (GLX Remote Vermittlung) | Server | Vermittelt Verbindungen übers Internet und reicht die Ende-zu-Ende verschlüsselten Daten nur durch |
+
+- Im selben Netzwerk verbinden sich die Geräte **direkt**, übers Internet über den **GLX-Server**.
+- GLX Remote Windows und GLX Remote Client lassen sich zusätzlich mit einer **GLX Cloud** verknüpfen. Verwalter der Cloud steuern den PC dann direkt im Webbrowser (zum Beispiel im GLX Browser, in Chrome, Edge oder Firefox).
+- Installierte Version und Quick teilen sich auf einem PC dieselbe GLX-ID. Startet die installierte Version, beendet sie ein laufendes Quick. Startet Quick, während die installierte Version läuft, holt es deren Fenster nach vorn und schließt sich.
+
+### ⚡ So läuft Hilfe mit Quick
+
+1. EXE starten, ohne Installation und ohne Adminrechte.
+2. GLX-ID (9 Ziffern) und Passwort für diese Sitzung (6 Zeichen) stehen groß im Fenster, je mit Kopieren-Knopf.
+3. Der Helfer gibt beides in GLX Remote Windows ein.
+4. Verbindungsanfrage mit Name und Adresse des Helfers: Erlauben oder Ablehnen (nach 60 Sekunden automatisch abgelehnt).
+5. Nach der Sitzung erstellt Quick sofort ein neues Passwort, das alte gilt nicht mehr.
+
+- Das Passwort ist auch bei **jedem Start** neu, und „Neues Passwort“ geht jederzeit von Hand.
+- Schalter „Fernzugriff auf diesen PC erlauben“ und Statusleiste (Bereit, GLX-Server verbunden oder nur Heimnetz, GLX-ID und PC-Name).
+- Schließt du Quick, läuft nichts im Hintergrund weiter: kein Dienst, kein Autostart, kein festes Passwort.
+- Empfangene Dateien landen in Downloads\GLX Remote, Screenshots in Dokumente\GLX Remote\Screenshots.
+
+### 🪪 Infofenster während der Hilfe
+
+Solange jemand verbunden ist, zeigt ein eigenes Fenster in der Bildschirmmitte:
+
+| Angabe | Inhalt |
+|---|---|
+| Helfer | Name, den der Helfer in GLX Remote Windows eingestellt hat |
+| Windows-Konto, PC-Name, GLX-ID, Adresse | von wem und woher die Verbindung kommt |
+| Seit, Dauer | Startzeit und laufende Uhr |
+| Zugriff | „Von dir erlaubt“ oder „Unbeaufsichtigt (festes Passwort)“ |
+
+Knöpfe oben: **Chat** (mit Zähler für ungelesene Nachrichten), **Mikrofon an/aus** (mit Pegelanzeige, leuchtet, wenn der Helfer spricht), **Datei senden**, **Screenshot senden** (Ausschnitt mit Pfeilen, Rahmen, Markieren, Stift und Text) und **Trennen**. Das X legt das Fenster nur in die Taskleiste, die Sitzung läuft weiter.
+
+### 🔐 Verbindung und Sicherheit
+
+- **GLX-ID** mit 9 Ziffern (z. B. 123 456 789), bleibt auf dem Gerät gleich.
+- **Passwort** mit 6 Zeichen aus Buchstaben und Ziffern ohne Verwechslungsgefahr (kein 0/O, 1/l/i).
+- Jede Verbindung braucht GLX-ID und Passwort, danach die **Bestätigung** am Gerät (Anfrage läuft nach 60 Sekunden ab).
+- Nach **5 falschen Passwörtern** werden weitere Versuche für **5 Minuten** gesperrt.
+- **Ende-zu-Ende-Verschlüsselung:** Schlüsseltausch ECDH P-256, je Richtung ein eigener AES-GCM-Schlüssel. Der Passwortnachweis (HMAC-SHA256) ist an den Schlüsseltausch gebunden, so kann sich niemand dazwischenschalten, auch der GLX-Server nicht.
+- Zum GLX-Server läuft die Verbindung zusätzlich über TLS.
+- **Heimnetz:** Suche nach der GLX-ID per Rundruf (UDP-Port 47811), Verbindung direkt per TCP-Port 47810. Alternativ die IP-Adresse eingeben.
+
+### ⚙️ Einstellungen
+
+| Seite | Inhalt |
+|---|---|
+| Allgemein | 12 Designs, Sprache Deutsch oder Englisch, Einstellungen als ZIP sichern und wiederherstellen |
+| Updates | Nach Updates suchen, automatisch prüfen: Aus, 10 Min., 30 Min., 1 Std., 6 Std. oder täglich; bei einer neuen Version öffnet „Herunterladen“ die Downloadseite |
+
+**12 Designs:** GLX Neon, Dunkel, Hell, Schwarz, Ozean, Wald, Abendrot, Rubin, Sand, Lavendel, Silbermuschel, Hoher Kontrast
+
+### ⚖️ Die drei Windows-Programme im Vergleich
+
+| | GLX Remote Windows | GLX Remote Client | GLX Remote Quick |
+|---|:---:|:---:|:---:|
+| Andere Geräte steuern | ✅ | – | – |
+| Hilfe bekommen (diesen PC freigeben) | ✅ | ✅ | ✅ |
+| Installation | Setup | Setup | keine, eine EXE |
+| Passwort | bleibt, bis du „Neues Passwort“ klickst | bleibt, bis du „Neues Passwort“ klickst | neu bei jedem Start und nach jeder Sitzung |
+| Zugriff ohne Bestätigung (festes Passwort) | ✅ | ✅ | – |
+| Mit Windows starten, im Infobereich warten | ✅ | ✅ | – |
+| Dienst für Admin-Abfragen und Sperrbildschirm | ✅ | ✅ | – |
+| Mit der GLX Cloud verknüpfen | ✅ | ✅ | – |
+| Ordner für empfangene Dateien wählen | ✅ | ✅ | – (Downloads\GLX Remote) |
+| Infofenster mit Chat, Mikrofon, Datei und Screenshot senden | ✅ | ✅ | ✅ |
+| Meine Geräte, Sitzungsfenster, Ausschnitt-Werkzeug | ✅ | – | – |
+| Einstellungen sichern und wiederherstellen (ZIP) | ✅ | ✅ | ✅ |
+| Updates | Setup laden, prüfen, starten | Setup laden, prüfen, starten | öffnet die Downloadseite |
+| Lizenz | 14 Tage Test, dann GLX-Token | kostenlos | kostenlos |
+<!-- glx-inhalt:end -->
+
+---
+
 ## 🧩 Systemanforderungen
 
 - Windows 10 oder Windows 11 (64-Bit)
